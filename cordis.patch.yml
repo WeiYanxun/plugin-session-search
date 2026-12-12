@@ -1,0 +1,4 @@
+- insert:
+    - id: plugin-session-search
+      name: '@weipc2026/plugin-session-search'
+      config: {}
