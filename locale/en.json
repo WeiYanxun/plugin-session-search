@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Session search",
+    "description": "Adds a Session search tab to the DSH right sidebar. Type a keyword to search the full text of every session message; hits are grouped by session, the keyword is highlighted in each snippet, and clicking a hit opens that session. There are two entry points: the Session search card in the start page's empty pane, and the right sidebar tab. Search is served by the host's own session index, so results match DSH's built-in search exactly. Note that the host ships with the full-text index disabled (openAt is never); set session-query-sqlite's openAt to first-search or startup together with a durable path in the profile's cordis.patch.yml, otherwise search reports session search is disabled. The index uses the unicode61 tokenizer, so it matches words and phrases rather than arbitrary substrings.",
+    "detail": "docs/DETAIL.md"
+  }
+}
