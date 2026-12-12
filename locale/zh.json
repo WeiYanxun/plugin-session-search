@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "会话搜索",
+    "description": "在 DSH 右侧栏增加一个「会话搜索」标签，输入关键词即可检索所有会话的消息全文，命中按会话列出并高亮关键词，点一条结果直接跳到对应会话。入口有两个：开始页空面板里的「会话搜索」卡片，以及右侧栏标签。检索由宿主的会话索引提供，因此结果与 DSH 自身的会话搜索完全一致。注意：宿主默认关闭全文索引（openAt 为 never），需要在 profile 的 cordis.patch.yml 里把 session-query-sqlite 的 openAt 改为 first-search 或 startup 并给出持久 path，否则搜索会提示 session search is disabled。索引使用 unicode61 分词，只匹配词与短语，不做任意子串匹配。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}
