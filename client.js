@@ -1,4 +1,4 @@
-﻿/**
+/**
  * 会话搜索：在 DSH 右侧栏提供一个跨会话全文检索面板。
  *
  * 面板本身不实现检索，直接复用宿主 `sessions.search`（Host 侧由
@@ -6,7 +6,7 @@
  * 自身的会话搜索完全一致。界面文字全部走客户端 locale 服务。
  */
 window.__ModuleLoader__.load({
-  id: 'dsh-session-search',
+  id: '@weipc2026/plugin-session-search',
   factory: (require) => {
     const React = require('react')
     const { useState, useCallback, useRef, useEffect } = React
@@ -293,17 +293,16 @@ window.__ModuleLoader__.load({
           const disposers = []
           const keep = (disposer) => { if (typeof disposer === 'function') disposers.push(disposer) }
           try {
+            // No `guide` here on purpose: better-sidebar's registerDescriptor()
+            // already synthesizes a start-page card from the descriptor registered
+            // below (client-registry.js:36901-36921). Adding one here as well puts a
+            // second "会话搜索" card into the same guide catalog under a different
+            // providerKey, and DSH does not dedupe across providers.
             keep(tabs.register({
               id: TAB_ID,
               kind: TAB_KIND,
               keepMounted: true,
               title: () => t('tabTitle'),
-              guide: [{
-                id: TAB_ID,
-                order: 30,
-                title: () => t('tabTitle'),
-                description: () => t('guideDesc'),
-              }],
             }))
 
             keep(slots.inject('sidebar.right.pane.tab', () =>
@@ -325,7 +324,12 @@ window.__ModuleLoader__.load({
         // that registry alone, so a type registered only on `sidebarRightTabs`
         // never shows up there. Wait for the service separately: the plugin may
         // be absent entirely, and the native column must keep working either way.
-        const sidebarIcon = React.createElement('svg', {
+        // better-sidebar's guideIconOf calls descriptor.icon(size) and expects an
+        // <svg> sized to that argument. Passing a prebuilt <svg> without width/height
+        // makes it stretch to the card slot (observed 215x215), which covers the
+        // neighbouring start-page cards. Keep this a size-aware factory.
+        const sidebarIcon = (size = 16) => React.createElement('svg', {
+          width: size, height: size,
           viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round',
         }, [
           React.createElement('circle', { key: 'c', cx: 10.5, cy: 10.5, r: 6.5 }),
@@ -339,7 +343,7 @@ window.__ModuleLoader__.load({
             id: BS_TAB_ID,
             title: () => t('tabTitle'),
             description: () => t('guideDesc'),
-            icon: () => sidebarIcon,
+            icon: sidebarIcon,
             order: 32,
             single: true,
             component: panelComponent,
